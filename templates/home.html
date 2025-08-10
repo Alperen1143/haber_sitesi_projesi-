@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+
+{% block title %}Home{% endblock title %}
+
+{% block content %}
+{% if user.is_authenticated %}
+
+    Merhaba {{user.username}}!
+    
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-link p-0 m-0 align-baseline">Çıkış yap</button>
+    </form>
+
+{% else %}
+    Henüz Giriş Yapmadınız!
+    <p><a href="{% url 'login' %}">Giriş</a></p>
+    <p><a href="{% url 'signup' %}">Kayıt ol</a></p>
+
+
+{% endif %}
+
+{% endblock content %}
+

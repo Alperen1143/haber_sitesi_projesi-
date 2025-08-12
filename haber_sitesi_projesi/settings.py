@@ -11,6 +11,10 @@ https://docs.djangoproject.com/en/3.2/ref/settings/
 """
 
 from pathlib import Path
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,7 +24,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-68righd23)+1@6bb%e1)%g1fbmp*0@&hu_xun)7&393++i_8eh'
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -136,10 +142,9 @@ LOGOUT_REDIRECT_URL='home'
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAİL_HOST="smpt.sendgrid.net"
-EMAİL_HOST_USER="apikey"
-EMAİL_HOST_PASSWORD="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"
-EMAİL_PORT="587"
-EMAİL_USE_TLS=True
-
+EMAIL_HOST = os.getenv("EMAIL_HOST")
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
+EMAIL_PORT = int(os.getenv("EMAIL_PORT", 587))
+EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "True") == "True"
+SENDGRID_API_KEY = os.getenv("SENDGRID_API_KEY")
 

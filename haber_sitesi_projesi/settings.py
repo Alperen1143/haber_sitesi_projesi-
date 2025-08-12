@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     #uygulamalarım
     'users.apps.UsersConfig',
     'pages.apps.PagesConfig',
+    'articles.apps.ArticlesConfig',
     #3.parti paketler
     'crispy_forms',
     'crispy_bootstrap5',
@@ -134,5 +135,11 @@ LOGIN_REDIRECT_URL='home'
 LOGOUT_REDIRECT_URL='home'
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAİL_HOST="smpt.sendgrid.net"
+EMAİL_HOST_USER="apikey"
+EMAİL_HOST_PASSWORD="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"
+EMAİL_PORT="587"
+EMAİL_USE_TLS=True
+
 
